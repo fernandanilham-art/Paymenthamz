@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAYMENT BY HAMZ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            color: #f0f0f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #ff6b6b, #ffa500);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            opacity: 0.8;
+        }
+
+        .payment-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .payment-card {
+            background: #1e1e1e;
+            border-radius: 16px;
+            padding: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 1px solid #333;
+        }
+
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.7);
+        }
+
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #333;
+        }
+
+        .payment-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #ff6b6b, #ffa500);
+            color: #000;
+        }
+
+        .payment-title {
+            font-size: 1.6rem;
+            font-weight: 600;
+        }
+
+        .payment-details {
+            margin-top: 15px;
+        }
+
+        .payment-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            padding: 10px;
+            background: #2a2a2a;
+            border-radius: 8px;
+        }
+
+        .payment-label {
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        .payment-value {
+            font-weight: 600;
+            color: #ffa500;
+        }
+
+        .copy-btn {
+            background: #333;
+            color: #fff;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            font-size: 0.8rem;
+        }
+
+        .copy-btn:hover {
+            background: #ffa500;
+            color: #000;
+        }
+
+        .qris-container {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            background: #2a2a2a;
+            border-radius: 12px;
+        }
+
+        .qris-title {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .qris-image {
+            max-width: 100%;
+            border-radius: 12px;
+            border: 2px solid #444;
+        }
+
+        .channel-section {
+            background: #1e1e1e;
+            border-radius: 16px;
+            padding: 30px;
+            text-align: center;
+            margin-top: 40px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+        }
+
+        .channel-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: #ffa500;
+        }
+
+        .channel-description {
+            margin-bottom: 25px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .channel-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, #25D366, #128C7E);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.3);
+        }
+
+        .channel-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 211, 102, 0.5);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 20px;
+            border-top: 1px solid #333;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #25D366;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(150%);
+            transition: transform 0.4s ease;
+            z-index: 1000;
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .payment-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .payment-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">PAYMENT GATEWAY</div>
+            <p class="tagline">Lakukan pembayaran dengan mudah dan aman</p>
+        </header>
+        
+        <div class="payment-section">
+            <!-- DANA -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon">
+                        <i class="fas fa-wallet"></i>
+                    </div>
+                    <h2 class="payment-title">DANA</h2>
+                </div>
+                <div class="payment-details">
+                    <div class="payment-info">
+                        <span class="payment-label">Nomor:</span>
+                        <span class="payment-value">083896326697</span>
+                        <button class="copy-btn" data-text="083896326697">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="payment-info">
+                        <span class="payment-label">Nama:</span>
+                        <span class="payment-value">WARDANI</span>
+                        <button class="copy-btn" data-text="WARDANI">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- QRIS DANA -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h2 class="payment-title">QRIS DANA</h2>
+                </div>
+                <div class="qris-container">
+                    <div class="qris-title">Scan QR Code untuk pembayaran</div>
+                    <img src="https://files.catbox.moe/nrv7r8.jpg" alt="QRIS DANA" class="qris-image">
+                </div>
+            </div>
+            
+            <!-- GOPAY -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon">
+                        <i class="fab fa-google-wallet"></i>
+                    </div>
+                    <h2 class="payment-title">GOPAY</h2>
+                </div>
+                <div class="payment-details">
+                    <div class="payment-info">
+                        <span class="payment-label">Nomor:</span>
+                        <span class="payment-value">083840573825</span>
+                        <button class="copy-btn" data-text="083840573825">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                    <div class="payment-info">
+                        <span class="payment-label">Nama:</span>
+                        <span class="payment-value">NOVA</span>
+                        <button class="copy-btn" data-text="NOVA">
+                            <i class="fas fa-copy"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Saluran WhatsApp -->
+        <div class="channel-section">
+            <h2 class="channel-title">Saluran WhatsApp</h2>
+            <p class="channel-description">Bergabunglah dengan saluran WhatsApp kami untuk mendapatkan informasi terbaru, promo, dan update lainnya.</p>
+            <a href="https://whatsapp.com/channel/0029VbB1ehr96H4R0lX9xo29" class="channel-button" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                Bergabung dengan Saluran
+            </a>
+        </div>
+        
+        <footer>
+            <p>&copy; 2023 Payment Gateway. Semua hak dilindungi.</p>
+        </footer>
+    </div>
+
+    <div class="notification" id="notification">Teks berhasil disalin!</div>
+
+    <script>
+        // Fungsi untuk menyalin teks ke clipboard
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const textToCopy = this.getAttribute('data-text');
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    // Tampilkan notifikasi
+                    const notification = document.getElementById('notification');
+                    notification.textContent = `"${textToCopy}" berhasil disalin!`;
+                    notification.classList.add('show');
+                    
+                    // Sembunyikan notifikasi setelah 3 detik
+                    setTimeout(() => {
+                        notification.classList.remove('show');
+                    }, 3000);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
